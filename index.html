@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MonitoraEA — Estrutura de entidades e conexões</title>
@@ -48,6 +48,8 @@ th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-ali
 th{background:var(--nodebg)}
 .mx td,.mx th{text-align:center;font-size:14px;padding:6px 4px}.mx td.y{background:var(--ok);font-weight:700}.mx td.n{background:var(--no);color:var(--mut)}.mx th:first-child{text-align:left}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.st{display:inline-block;font-size:12px;border-radius:99px;padding:1px 9px;white-space:nowrap}.st.e{background:var(--ok)}.st.v{background:var(--propbg);color:var(--prop)}.st.n{border:1px dashed var(--mut);color:var(--mut)}
+.scroll{overflow-x:auto}
 .note{border-left:4px solid var(--prop);background:var(--propbg);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:15px}
 ol.q li,ul.q li{margin:6px 0}
 footer{margin-top:50px;color:var(--mut);font-size:13px}
@@ -58,10 +60,10 @@ footer{margin-top:50px;color:var(--mut);font-size:13px}
 <main>
 
 <h1>Entidades e conexões no MonitoraEA</h1>
-<p class="sub">Descrição organizacional da rede de iniciativas de educação ambiental (EA) — material de apoio para análise de redes sociais (SNA). Versão de 24/11/2026.</p>
+<p class="sub">Descrição organizacional da rede de iniciativas de educação ambiental (EA) — material de apoio para análise de redes sociais (SNA). Versão de 08/12/2026.</p>
 
 <h2 style="border:0;margin-top:24px;padding-top:0">1. Visão geral</h2>
-<p class="lead">O MonitoraEA trata todo agente cadastrado como uma <b>entidade</b>: um nó numa rede. Os sete tipos de entidade foram cadastrados em momentos diferentes, cada um com seu formulário próprio, mas todos se relacionam pela mesma lógica unificada.</p>
+<p class="lead">O MonitoraEA trata todo agente cadastrado como uma <b>entidade</b>: um nó numa rede. Os sete tipos de entidade foram cadastrados em momentos diferentes, cada um com seu formulário próprio, mas todos se relacionam pela mesma lógica unificada. O <b>indivíduo</b> é um nó à parte, com relações próprias (seção 6).</p>
 <div class="grid">
   <div class="card"><b>Nós</b>Cada cadastro (organização, centro, colegiado, iniciativa, etc.) é um nó, com um identificador único, um nome e um tipo.</div>
   <div class="card"><b>Arestas</b>Cada conexão é uma relação entre duas entidades, com um <i>tipo</i> (9 possíveis) e, quando faz sentido, um <i>sentido</i> (quem oferece e quem recebe).</div>
@@ -75,26 +77,26 @@ footer{margin-top:50px;color:var(--mut);font-size:13px}
 <div class="diagram">
 <svg id="svg" viewBox="0 0 1100 470" role="img" aria-label="Diagrama de entidades e relações">
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--prop)"/></marker>
-    <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--prop)"></path></marker>
+    <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--acc)"></path></marker>
   </defs>
-  <g class="abs"><rect x="440" y="40" width="220" height="56" rx="10"/><text x="550" y="64">ENTIDADE</text><text x="550" y="84" style="font-size:11px;font-weight:400">abstração comum a todos os nós</text></g>
+  <g class="abs"><rect x="440" y="40" width="220" height="56" rx="10"></rect><text x="550" y="64">ENTIDADE</text><text x="550" y="84" style="font-size:11px;font-weight:400">abstração comum a todas as entidades</text></g>
   <!-- R.1 autolaço -->
-  <path class="r1" d="M600 40 C600 4 700 4 700 40 C700 62 672 66 662 66"/>
+  <path class="r1" d="M600 40 C600 4 700 4 700 40 C700 62 672 66 662 66"></path>
   <text class="lbla" x="720" y="24">R.1 — qualquer relação com outra entidade,</text>
   <text class="lbla" x="720" y="40">exceto proponência</text>
-  <g id="gens"></g>
+  <g id="gens"><path class="gen" d="M550 112V190"></path><path d="M542 112L550 96L558 112z" fill="var(--card)" stroke="var(--mut)" stroke-width="1.5" transform="translate(0,0)"></path><path class="gen" d="M88 190H1012"></path><path class="gen" d="M88 190V250"></path><path class="gen" d="M242 190V250"></path><path class="gen" d="M396 190V250"></path><path class="gen" d="M550 190V250"></path><path class="gen" d="M704 190V250"></path><path class="gen" d="M858 190V250"></path><path class="gen" d="M1012 190V250"></path><text class="lbl" x="560" y="140">E</text></g>
   <g id="arrows"></g>
-  <g id="nodes"></g>
-  <text id="svgmsg" class="lbl" x="550" y="440" text-anchor="middle"></text>
+  <g id="nodes"><g class="node prop  " data-k="organizacao" tabindex="0" role="button" aria-label="Organização"><rect x="18" y="250" width="140" height="64" rx="10"></rect><text x="88" y="276">Organização</text><text class="s" x="88" y="294">1 campo</text><text class="lblp" x="88" y="330" style="text-anchor:middle">pode propor</text></g><g class="node prop  " data-k="colegiado" tabindex="0" role="button" aria-label="Colegiado"><rect x="172" y="250" width="140" height="64" rx="10"></rect><text x="242" y="276">Colegiado</text><text class="s" x="242" y="294">65 campos</text><text class="lblp" x="242" y="330" style="text-anchor:middle">pode propor</text></g><g class="node prop  " data-k="centro" tabindex="0" role="button" aria-label="Centro"><rect x="326" y="250" width="140" height="64" rx="10"></rect><text x="396" y="276">Centro</text><text class="s" x="396" y="294">38 campos</text><text class="lblp" x="396" y="330" style="text-anchor:middle">pode propor</text></g><g class="node   " data-k="iniciativa" tabindex="0" role="button" aria-label="Iniciativa"><rect x="480" y="250" width="140" height="64" rx="10"></rect><text x="550" y="276">Iniciativa</text><text class="s" x="550" y="294">15 campos</text></g><g class="node   " data-k="educom" tabindex="0" role="button" aria-label="Educom&amp;Clima"><rect x="634" y="250" width="140" height="64" rx="10"></rect><text x="704" y="276">Educom&amp;Clima</text><text class="s" x="704" y="294">20 campos</text></g><g class="node   " data-k="ppea" tabindex="0" role="button" aria-label="PPEA"><rect x="788" y="250" width="140" height="64" rx="10"></rect><text x="858" y="276">PPEA</text><text class="s" x="858" y="294">16 campos</text></g><g class="node   " data-k="zcm" tabindex="0" role="button" aria-label="ZCM"><rect x="942" y="250" width="140" height="64" rx="10"></rect><text x="1012" y="276">ZCM</text><text class="s" x="1012" y="294">10 campos</text></g></g>
+  <text id="svgmsg" class="lbl" x="550" y="440" text-anchor="middle">Selecione uma entidade</text>
 </svg>
 </div>
 <p class="hint">Linhas cinzas com triângulo vazio indicam “é um tipo de” (herança). Setas laranjas = proponência (de quem propõe para quem é proposto).</p>
-<div id="panel"></div>
+<div id="panel"><p class="hint">Nenhuma entidade selecionada.</p></div>
 
 <h2>3. Quem pode ser proponente de quem</h2>
 <p>Resultado das regras R.2 e R.3 do documento. Lê-se: <b>linha</b> pode ser proponente de <b>coluna</b>. Entidades que não aparecem como linhas (iniciativa, educom, PPEA, ZCM) não propõem outras entidades.</p>
-<div id="matrix"></div>
+<div id="matrix"><table class="mx"><tbody><tr><th>é proponente de →</th><th>Organização</th><th>Colegiado</th><th>Centro</th><th>Iniciativa</th><th>Educom&amp;Clima</th><th>PPEA</th><th>ZCM</th></tr><tr><th>Organização</th><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><th>Colegiado</th><td class="n">—</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr><tr><th>Centro</th><td class="n">—</td><td class="y">✓</td><td class="n">—</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr></tbody></table></div>
 <ul class="q">
  <li><b>R.2</b> — uma organização pode ser proponente de outra entidade, exceto de outras organizações.</li>
  <li><b>R.3</b> — um colegiado ou centro pode ser proponente de outra entidade, exceto de entidades do mesmo tipo e de organizações.</li>
@@ -103,7 +105,7 @@ footer{margin-top:50px;color:var(--mut);font-size:13px}
 <h2>4. Tipos de relação e sentido</h2>
 <p>O <b>sentido</b> indica quem oferece (A) e quem recebe (B) o benefício. Relações de benefício mútuo não têm sentido.</p>
 <table>
-<tr><th>Tipo de relação</th><th>Sentido</th><th>Observação</th></tr>
+<tbody><tr><th>Tipo de relação</th><th>Sentido</th><th>Observação</th></tr>
 <tr><td>Proponência</td><td>Dirigida (proponente → proposto)</td><td>Sujeita às regras R.1–R.3. Declarada no próprio cadastro da entidade proposta.</td></tr>
 <tr><td>Fomento financeiro</td><td>Dirigida (quem financia → quem recebe)</td><td></td></tr>
 <tr><td>Alinhamento de princípios e diretrizes</td><td>—</td><td>Definido no documento.</td></tr>
@@ -113,7 +115,7 @@ footer{margin-top:50px;color:var(--mut);font-size:13px}
 <tr><td>Compartilhamento de infraestrutura</td><td>Dirigida (quem oferece → quem recebe)</td><td></td></tr>
 <tr><td>Compartilhamento de recursos humanos</td><td>Dirigida (quem oferece → quem recebe)</td><td></td></tr>
 <tr><td>Compartilhamento de informações</td><td>Sem sentido (benefício mútuo)</td><td>Para análise, tratar como aresta não dirigida.</td></tr>
-</table>
+</tbody></table>
 <div class="note">As classificações de sentido da tabela seguem o texto do documento (proponência e informações explícitas) e a lógica “oferece/recebe” da tela de conexões. A classificação “—” indica tipos para os quais o documento ainda não define o sentido.</div>
 
 <h3>Atributos de cada conexão</h3>
@@ -140,10 +142,62 @@ footer{margin-top:50px;color:var(--mut);font-size:13px}
  <li><b>Organizações</b> são nós “magros” (somente o nome), sem atributos como porte, setor ou território.</li>
  <li><b>Relações declaradas por um lado só.</b> Parte das arestas pode estar não confirmada pela outra entidade; o atributo de reconhecimento permite filtrar arestas confirmadas, contestadas e pendentes.</li>
  <li><b>Dupla leitura da proponência.</b> Entre organização e iniciativa existe a proponência (vínculo estrutural) e, em separado, relações de apoio; convém analisar as duas camadas separadamente.</li>
- <li><b>Rede de pessoas.</b> Os perfis de usuário individuais (rede social de EA) estão em desenho e ainda não fazem parte desta estrutura.</li>
+ <li><b>Rede de indivíduos.</b> Parte das relações dos indivíduos já existe no sistema e parte ainda está em desenho (seção 6).</li>
 </ul>
 
-<footer>Fontes: documento “Entidades e Conexões” (seção Lógica de organização) e formulários do sistema. Campos listados conforme os formulários atuais; o tipo de cada campo aparece à direita.</footer>
+<h2>6. Indivíduos e suas relações</h2>
+<p>O <b>indivíduo</b> é um tipo de nó separado: não é uma entidade, e as regras R.1 a R.3 não se aplicam a ele. Com ele, a rede passa a ter três camadas.</p>
+<div class="diagram">
+<svg viewBox="0 0 800 190" role="img" aria-label="Três camadas: indivíduo com indivíduo, indivíduo com entidade, entidade com entidade" style="max-width:800px;margin:0 auto">
+ <rect x="140" y="70" width="170" height="56" rx="28" fill="var(--nodebg)" stroke="var(--acc)" stroke-width="2"></rect>
+ <text x="225" y="104" text-anchor="middle" fill="var(--fg)" font-weight="700">INDIVÍDUO</text>
+ <rect x="540" y="70" width="170" height="56" rx="10" fill="none" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 4"></rect>
+ <text x="625" y="104" text-anchor="middle" fill="var(--acc)" font-weight="700">ENTIDADE</text>
+ <path d="M195 70C175 15 275 15 255 68" fill="none" stroke="var(--acc)" stroke-width="2"></path>
+ <path d="M595 70C575 15 675 15 655 68" fill="none" stroke="var(--acc)" stroke-width="2"></path>
+ <path d="M310 98H540" fill="none" stroke="var(--acc)" stroke-width="2"></path>
+ <text class="lbla" x="225" y="18" text-anchor="middle">C. indivíduo ↔ indivíduo</text>
+ <text class="lbla" x="425" y="88" text-anchor="middle">B. indivíduo → entidade</text>
+ <text class="lbla" x="625" y="18" text-anchor="middle">A. entidade ↔ entidade</text>
+ <text class="lbl" x="625" y="150" text-anchor="middle">seções 2 a 5</text>
+</svg>
+</div>
+<p class="hint">Legenda de situação: <span class="st e">existe</span> já registrada no sistema · <span class="st v">prevista</span> descrita nos documentos de planejamento, ainda não registrada como relação · <span class="st n">proposta</span> definida para esta estrutura, a implementar.</p>
+
+<h3>Campos do indivíduo</h3>
+<details open><summary>Perfil atual<span class="n">6</span></summary><ul class="f"><li>Nome (da conta)<span>texto</span></li><li>Identificador<span>texto</span></li><li>Apresentação<span>texto longo</span></li><li>Áreas de interesse<span>múltipla escolha</span></li><li>Contatos (título e contato, vários)<span>texto</span></li><li>Links (título e link, vários)<span>texto</span></li></ul></details>
+<details><summary>Previstos para o perfil<span class="n">5</span></summary><ul class="f"><li>Avatar<span>imagem</span></li><li>Imagem de cabeçalho<span>imagem</span></li><li>Instituições / organizações<span>vínculo c/ entidade</span></li><li>Grupos de que participa<span>automático</span></li><li>Certificados<span>automático</span></li></ul></details>
+<p class="hint">O planejamento prevê que o indivíduo escolha o que fica público em seu perfil.</p>
+
+<h3>Camada B — indivíduo e entidade</h3>
+<div class="scroll"><table><tbody><tr><th>Relação</th><th>Como se estabelece</th><th>Situação</th></tr>
+<tr><td>Membro do grupo de trabalho de uma entidade</td><td>O indivíduo pede para participar ou é convidado; o moderador confirma. Pedidos e convites ficam pendentes até a resposta.</td><td><span class="st e">existe</span></td></tr>
+<tr><td>Moderador do grupo</td><td>Designação.</td><td><span class="st e">existe</span></td></tr>
+<tr><td>Facilitador</td><td>Participação em comunidade de facilitação.</td><td><span class="st e">existe</span></td></tr>
+<tr><td>Responsável ou gestor de um cadastro</td><td>Hoje informado como texto (nome e contato), sem ligação com o perfil do indivíduo.</td><td><span class="st v">prevista</span></td></tr>
+<tr><td>Vínculo com instituição ou organização</td><td>Informado no perfil.</td><td><span class="st v">prevista</span></td></tr>
+<tr><td>Autoria de conteúdo</td><td>Publicações, notícias e eventos do portal, como caminho de descoberta.</td><td><span class="st v">prevista</span></td></tr>
+<tr><td>Papel no grupo (ex.: coordena, pesquisa, voluntaria)</td><td><b>Opcional.</b> O indivíduo participa mesmo sem informar um papel.</td><td><span class="st n">proposta</span></td></tr>
+</tbody></table></div>
+
+<h3>Camada C — entre indivíduos</h3>
+<div class="scroll"><table><tbody><tr><th>Relação</th><th>Sentido</th><th>Situação</th></tr>
+<tr><td><b>Laço declarado</b>: um indivíduo indica outro e este confirma</td><td>Mútuo depois de confirmado; vale registrar quem tomou a iniciativa.</td><td><span class="st n">proposta</span></td></tr>
+<tr><td>Seguir</td><td>Dirigida, sem confirmação.</td><td><span class="st v">prevista</span></td></tr>
+<tr><td>Interação (comentar, curtir, impulsionar)</td><td>Dirigida, com peso pela frequência.</td><td><span class="st v">prevista</span></td></tr>
+</tbody></table></div>
+<p>O <b>laço declarado</b> tem três estados: <b>pendente</b> (aguarda resposta), <b>confirmado</b> e <b>não reconhecido</b>. Para a análise, a rede principal entre indivíduos é a dos laços confirmados.</p>
+<p>A <b>co-participação</b> (dois indivíduos no mesmo grupo) não é cadastrada: o analista pode derivá-la da camada B. Convém mantê-la separada dos laços declarados, pois estar no mesmo grupo não significa que os dois se conheçam.</p>
+
+<h3>Privacidade (LGPD)</h3>
+<p>Dados de indivíduos só saem para análise <b>pseudonimizados</b> ou <b>com consentimento</b> do titular.</p>
+<ul class="q">
+ <li>Na versão pseudonimizada, nome, identificador, contatos e links são retirados e cada indivíduo recebe um código; a chave que liga o código ao indivíduo fica apenas com o MonitoraEA.</li>
+ <li>Dado pseudonimizado continua sendo dado pessoal para a LGPD: o acesso deve ser restrito à finalidade da análise.</li>
+ <li>Em grupos pequenos, a posição na rede pode permitir reconhecer alguém; resultados publicados devem ser agregados.</li>
+</ul>
+
+<footer>Fontes: documento “Entidades e Conexões” (seção Lógica de organização) e formulários do sistema; para os indivíduos, o documento “MEA - perfis e conexões” e o perfil de usuário atual. Campos listados conforme os formulários atuais; o tipo de cada campo aparece à direita.</footer>
 </main>
 
 <script>
@@ -216,5 +270,6 @@ drawNodes();drawArrows();panel();
 $('matrix').innerHTML='<table class="mx"><tr><th>é proponente de →</th>'+ENT.map(e=>`<th>${e.n}</th>`).join('')+'</tr>'+
  ENT.filter(e=>e.p).map(a=>`<tr><th>${a.n}</th>`+ENT.map(b=>{const y=canPropose(a.k,b.k);return `<td class="${y?'y':'n'}">${y?'✓':'—'}</td>`}).join('')+'</tr>').join('')+'</table>';
 </script>
-</body>
-</html>
+
+
+</body></html>
